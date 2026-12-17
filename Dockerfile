@@ -8,6 +8,7 @@ COPY pyproject.toml constraints.txt ./
 COPY src ./src
 COPY transform ./transform
 COPY dashboard ./dashboard
+COPY .streamlit ./.streamlit
 RUN pip install --no-cache-dir -c constraints.txt -e . && chown -R f1 /app
 
 USER f1

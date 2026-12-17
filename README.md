@@ -4,6 +4,12 @@ A local Formula 1 analytics platform for exploring race results, sprint results,
 
 This project starts from [LucDictus/f1-data-platform at afae808](https://github.com/LucDictus/f1-data-platform/tree/afae808ea5007a9f440b6c605d516052673be176). LucDictus wrote the original ingestion, dbt models, Dagster jobs and dashboard and provided the Jolpica sample data. The [MIT license](LICENSE) is included. See [Jolpica F1](https://github.com/jolpica/jolpica-f1) for the data source.
 
+## Head to head
+
+Choose two drivers and move the lap slider to see their positions, elapsed time gap, fastest laps and pit stops. The comparison ends at the last shared lap. Open **Lap records and CSV export** to check the underlying splits.
+
+![Bahrain driver comparison](docs/images/comparison.png)
+
 ## Try the local demo
 
 Use Python 3.12 from the project root. The demo includes 2024 season results and Bahrain lap and pit stop records. After installing dependencies you can run it offline without Docker or cloud accounts.
