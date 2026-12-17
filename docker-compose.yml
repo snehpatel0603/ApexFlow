@@ -1,0 +1,34 @@
+# Every port is bound to 127.0.0.1, so only this machine can reach the services.
+services:
+  s3:
+    image: rustfs/rustfs:1.0.3
+    ports: ["127.0.0.1:9000:9000"]
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY}
+    volumes: ["s3-data:/data"]
+  createbucket:
+    image: amazon/aws-cli:2.27.0
+    depends_on: [s3]
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: >
+      sh -c "until aws --endpoint-url http://s3:9000 s3 ls; do sleep 1; done;
+             aws --endpoint-url http://s3:9000 s3 mb s3://f1-lake || true"
+  dagster:
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    env_file: .env
+    environment:
+      S3_ENDPOINT: s3:9000
+    volumes: ["./data:/app/data"]
+    depends_on: [s3]
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    ports: ["127.0.0.1:8501:8501"]
+    volumes: ["./data:/app/data"]
+volumes:
+  s3-data:

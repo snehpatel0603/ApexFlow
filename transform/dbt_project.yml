@@ -1,0 +1,12 @@
+name: f1
+version: "1.0.0"
+profile: f1
+
+models:
+  f1:
+    staging:
+      +materialized: external
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts

@@ -1,0 +1,28 @@
+# ApexFlow
+
+A local Formula 1 analytics platform for exploring race results, sprint results, pit stops and lap times.
+
+This project starts from [LucDictus/f1-data-platform at afae808](https://github.com/LucDictus/f1-data-platform/tree/afae808ea5007a9f440b6c605d516052673be176). LucDictus wrote the original ingestion, dbt models, Dagster jobs and dashboard and provided the Jolpica sample data. The [MIT license](LICENSE) is included. See [Jolpica F1](https://github.com/jolpica/jolpica-f1) for the data source.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    api["Jolpica API<br/>500 requests/hour"] -->|"jolpica.py<br/>7.2 s per request"| raw["data/raw/<br/>JSON per season and round"]
+    raw -->|"dbt staging<br/>flatten, cast, rename"| lake[("S3 bucket f1-lake<br/>Parquet on RustFS")]
+    lake -->|"dbt marts<br/>star schema + tests"| marts[("DuckDB f1.duckdb<br/>dim_* and fct_*")]
+    seed["team_lineage.csv<br/>dbt seed"] --> marts
+    marts --> dash["Streamlit dashboard<br/>localhost:8501"]
+    marts --> analyses["sql/analyses"]
+
+    subgraph dagster ["Dagster, localhost:3000: weekly schedule, one partition per season, retries"]
+        raw
+        lake
+        seed
+        marts
+    end
+```
+
+## Run the full platform
+
+Follow the [setup guide](docs/setup.md) to run the Docker services, download data and build the warehouse. See [usage](docs/usage.md) for incremental refreshes, scheduling, tests and example queries.
