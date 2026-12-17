@@ -4,7 +4,20 @@ A local Formula 1 analytics platform for exploring race results, sprint results,
 
 This project starts from [LucDictus/f1-data-platform at afae808](https://github.com/LucDictus/f1-data-platform/tree/afae808ea5007a9f440b6c605d516052673be176). LucDictus wrote the original ingestion, dbt models, Dagster jobs and dashboard and provided the Jolpica sample data. The [MIT license](LICENSE) is included. See [Jolpica F1](https://github.com/jolpica/jolpica-f1) for the data source.
 
-## Architecture
+## Try the local demo
+
+Use Python 3.12 from the project root. The demo includes 2024 season results and Bahrain lap and pit stop records. After installing dependencies you can run it offline without Docker or cloud accounts.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-demo.txt
+python scripts/demo.py
+```
+
+On Windows activate with `.venv\Scripts\Activate.ps1` in PowerShell. Visit http://127.0.0.1:8501. To rebuild and test the demo warehouse without opening Streamlit, run `python scripts/demo.py --build-only`. This refreshes only the fixture database and Parquet files under `tests/fixtures/data`.
+
+## Full platform architecture
 
 ```mermaid
 flowchart LR

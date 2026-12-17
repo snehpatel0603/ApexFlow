@@ -1,0 +1,7 @@
+-c constraints.txt
+dbt-core
+dbt-duckdb
+duckdb
+streamlit
+pandas
+altair
