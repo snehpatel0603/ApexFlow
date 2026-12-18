@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexFlow — Bahrain 2024</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./race.js"></script>
+</head>
+<body>
+<header><strong><i>///</i> ApexFlow</strong><a href="../">← Portfolio</a></header>
+<main>
+<div class="eyebrow">2024 SEASON &nbsp; / &nbsp; ROUND 01</div>
+<h1><span class="flag"></span>Bahrain Grand Prix</h1>
+<p>Sakhir &nbsp; · &nbsp; 2 March 2024 &nbsp; · &nbsp; 57 laps</p>
+<nav><button aria-pressed="true" data-page="race">Race replay</button><button data-page="season">Standings</button><button data-page="pipeline">Data pipeline</button></nav>
+<p id="status">Loading timing data…</p>
+<section id="race" hidden>
+<div class="grid"><div>
+<div class="pair">
+<label>Driver A<select id="first"></select><span id="left"></span></label>
+<label>Driver B<select id="second"></select><span id="right"></span></label>
+</div>
+<article>
+<div class="row"><h2>Lap times</h2><b id="gap"></b></div>
+<p>Seconds per lap &nbsp; · &nbsp; Rings mark pit entries</p>
+<svg id="chart" viewBox="0 0 700 255" role="img" aria-label="Lap times in seconds for the selected drivers"></svg>
+<div class="row controls"><button id="play">▶ Replay</button><input aria-label="Lap" type="range" id="lap" value="57" min="1" max="57"><output id="current"></output></div>
+<p id="note"></p>
+</article>
+<article><h2>Pit strategy</h2><p>Stop laps and completed laps between stops</p><div id="stints"></div></article>
+</div>
+<article><div class="row"><h2>Running order</h2><small id="at"></small></div><div id="order"></div><p>Position at the end of each driver's numbered lap. Drivers without that split are omitted.</p></article>
+</div></section>
+<section hidden id="season"><article><h2>2024 driver points</h2><p>Grand Prix and sprint points combined. Equal totals appear alphabetically.</p><div id="points"></div></article></section>
+<section hidden id="pipeline"><article><h2>From timing sheets to lap gaps</h2><p>Choose a stage to see how this historical snapshot was built.</p>
+<div id="stages"></div><p id="detail"></p><a href="https://github.com/snehpatel0603/ApexFlow/tree/feat/static-dashboard">Explore the source code ↗</a></article></section>
+<footer>Historical data from <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1</a> · Independent portfolio project</footer>
+</main></body></html>

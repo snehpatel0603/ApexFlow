@@ -45,3 +45,9 @@ flowchart LR
 ## Run the full platform
 
 Follow the [setup guide](docs/setup.md) to run the Docker services, download data and build the warehouse. See [usage](docs/usage.md) for incremental refreshes, scheduling, tests and example queries.
+
+## Static portfolio demo
+
+[Open the Bahrain replay](https://sneh-patel.com/apexflow/). The committed snapshot works without a Python server. Run `python -m http.server 8502 --directory web` and open http://localhost:8502 to preview it.
+
+To refresh the bundled dataset, install the demo dependencies above, run `python scripts/demo.py --build-only`, then `python scripts/export_web.py`. Copy the contents of `web/` into the portfolio's `apexflow/` directory. The replay compares numbered laps and ends at the last shared one. Driver points include sprints.
